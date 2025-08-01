@@ -1,0 +1,5 @@
+config.py
+face_data
+env/
+*.db
+__pycache__

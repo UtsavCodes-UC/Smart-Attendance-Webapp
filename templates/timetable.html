@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Set Weekly Timetable</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="navbar">
+    <h1>Smart Attendance App</h1>
+    <div>
+      <a href="/">Home</a>
+      <a href="/timetable">Set Timetable</a>
+      <a href="/absentees">Show Absentees</a>
+      <a href="/register">Add Student</a>
+    </div>
+  </div>
+
+  <h2>📘 Weekly Timetable Setup</h2>
+  <form method="POST">
+    <table class="timetable-table">
+      <tr>
+        <th>Day / Time</th>
+        {% for slot in slots %}
+        <th>{{ slot }}</th>
+        {% endfor %}
+      </tr>
+      {% for day in days %}
+      <tr>
+        <td><strong>{{ day }}</strong></td>
+        {% for slot in slots %}
+        <td>
+          <input type="text" name="{{ day }}_{{ slot }}_subject" placeholder="Subject"
+            value="{{ prefilled.get((day, slot), {}).get('subject', '') }}">
+          <br>
+          <input type="email" name="{{ day }}_{{ slot }}_email" placeholder="Teacher Email"
+            value="{{ prefilled.get((day, slot), {}).get('email', '') }}">
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    <button type="submit">✅ Save Timetable</button>
+  </form>
+  <div class="glow-cursor"></div>
+
+  <script>
+    const glowCursor = document.querySelector('.glow-cursor');
+
+    document.addEventListener('mousemove', (e) => {
+      glowCursor.style.left = `${e.clientX}px`;
+      glowCursor.style.top = `${e.clientY}px`;
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Show Absentees</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>Smart Attendance App</h1>
+        <div>
+            <a href="/">Home</a>
+            <a href="/timetable">Set Timetable</a>
+            <a href="/absentees">Show Absentees</a>
+            <a href="/register">Add Student</a>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <form method="POST">
+            <label for="date">Select Date:</label>
+            <input type="date" name="date" id="date" required>
+
+            <br>
+            <label for="subject">Select Subject:</label>
+            <select name="subject" id="subject" required>
+                <option value="">--Select Subject--</option>
+            </select>
+
+            <br>
+
+            <label for="slot">Select Time Slot:</label>
+            <select name="slot" id="slot" required>
+                <option value="">--Select Time Slot--</option>
+            </select>
+
+            <br>
+
+            <button type="submit">Show Absentees</button>
+        </form>
+    </div>
+
+    {% if show_results %}
+    <h3>📅 Absentees for {{ subject }} on {{ date }} at {{ slot }}</h3>
+    {% if absentees %}
+    <ul>
+        {% for student in absentees %}
+        <li>{{ student }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>✅ No absentees! All students were present.</p>
+    {% endif %}
+    {% endif %}
+
+    <script>
+        let allSlots = [];
+
+        document.getElementById('date').addEventListener('change', function () {
+            const selectedDate = this.value;
+
+            fetch('/get_subjects_slots', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ date: selectedDate })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const subjectSelect = document.getElementById('subject');
+                    const slotSelect = document.getElementById('slot');
+
+                    subjectSelect.innerHTML = '<option value="">--Select Subject--</option>';
+                    slotSelect.innerHTML = '<option value="">--Select Time Slot--</option>';
+                    allSlots = data.subject_slot_map;
+
+                    Object.keys(allSlots).forEach(subject => {
+                        const option = document.createElement('option');
+                        option.value = subject;
+                        option.textContent = subject;
+                        subjectSelect.appendChild(option);
+                    });
+                });
+        });
+
+        document.getElementById('subject').addEventListener('change', function () {
+            const selectedSubject = this.value;
+            const slotSelect = document.getElementById('slot');
+            slotSelect.innerHTML = '<option value="">--Select Time Slot--</option>';
+
+            if (selectedSubject && allSlots[selectedSubject]) {
+                allSlots[selectedSubject].forEach(slot => {
+                    const option = document.createElement('option');
+                    option.value = slot;
+                    option.textContent = slot;
+                    slotSelect.appendChild(option);
+                });
+            }
+        });
+    </script>
+
+    <div class="glow-cursor"></div>
+
+    <script>
+        const glowCursor = document.querySelector('.glow-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            glowCursor.style.left = `${e.clientX}px`;
+            glowCursor.style.top = `${e.clientY}px`;
+        });
+    </script>
+
+
+</body>
+
+</html>

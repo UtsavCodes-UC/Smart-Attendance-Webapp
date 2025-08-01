@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Attendance App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="navbar">
+    <h1>Smart Attendance App</h1>
+    <div>
+      <a href="/">Home</a>
+      <a href="/timetable">Set Timetable</a>
+      <a href="/absentees">Show Absentees</a>
+      <a href="/register">Add Student</a>
+    </div>
+  </div>
+
+  <div class="home-container">
+    <h2>👋 Welcome to Smart Attendance App</h2>
+    <p>This is an AI-based attendance system that uses facial recognition to automatically mark attendance based on your
+      class timetable.</p>
+
+    <div class="home-buttons">
+      <a class="home-btn" href="/timetable">📅 Set Timetable</a>
+      <a class="home-btn" href="/absentees">📋 Show Absentees</a>
+      <a class="home-btn" href="/register">📸 Add Students</a>
+    </div>
+
+    <div class="features">
+      <h3>✨ Features:</h3>
+      <ul>
+        <li>⏱ Automatically starts attendance at scheduled times</li>
+        <li>🧠 Uses AI face recognition</li>
+        <li>📧 Sends absentee reports to teachers via email</li>
+        <li>📊 Timetable-based attendance management</li>
+        <li>🖥 Works on your webcam and local machine</li>
+        <li>✅ Solves the issue of proxies</li>
+      </ul>
+    </div>
+  </div>
+  <div class="glow-cursor"></div>
+
+  <script>
+    const glowCursor = document.querySelector('.glow-cursor');
+
+    document.addEventListener('mousemove', (e) => {
+      glowCursor.style.left = `${e.clientX}px`;
+      glowCursor.style.top = `${e.clientY}px`;
+    });
+  </script>
+
+</body>
+
+</html>
